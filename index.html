@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaCare | Pharmacy Management Sign In</title>
+  <meta name="description" content="PharmaCare pharmacy management: sign in to manage sales, medicines, batches, purchases and suppliers. Your Health, Our Priority.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="index.html">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PharmaCare | Pharmacy Management">
+  <meta property="og:description" content="Pharmacy management, made simple. Your Health, Our Priority.">
+  <meta property="og:image" content="images/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PharmaCare | Pharmacy Management">
+  <meta name="twitter:image" content="images/logo.png">
+  <meta name="theme-color" content="#0b1f3a">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <button class="theme-switch" type="button" aria-label="Switch to dark mode" title="Dark mode"></button>
+
+    <header class="login-brand">
+      <img
+        class="logo-img"
+        src="images/logo.png"
+        width="150"
+        height="150"
+        alt="PharmaCare logo"
+        fetchpriority="high"
+        decoding="async"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+      <span class="logo-fallback" aria-hidden="true" style="display:none">
+  <img src="https://codeaibc.commandercity.org/uploads/16/dbab5b5b9818d2fb451c.png" alt="a clean vector 3d glossy icon image on a transpare" loading="lazy" style="max-width:100%;height:auto">PC</span>
+      <h1 class="wordmark"><span class="w-pharma">Pharma</span><span class="w-care">Care</span><sup>TM</sup></h1>
+      <p class="tagline">Your Health &bull; Our Priority</p>
+    </header>
+
+    <ul class="value-badges" aria-label="Why PharmaCare">
+      <li class="value-badge"><span>Trusted<br>Pharmacy</span></li>
+      <li class="value-badge"><span>Fast<br>Delivery</span></li>
+      <li class="value-badge"><span>Better<br>Health</span></li>
+    </ul>
+
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.2rem">Sign in</button>
+      <p id="login-error" class="error" role="alert" aria-live="assertive"></p>
+    </form>
+
+    <div class="demo-box">
+      <strong>Demo accounts</strong>
+      <div>Owner: <code>owner</code> / <code>owner123</code></div>
+      <div>Salesman: <code>salesman</code> / <code>sales123</code></div>
+    </div>
+  </main>
+
+  <!-- Layout (sidebar + topbar) is rendered here by App.renderLayout on app pages -->
+  <div id="app-shell"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      await DB.init();
+      if (Auth.current()) { location.href = 'dashboard.html'; return; }
+      document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value;
+        const ok = await Auth.login(u, p);
+        if (ok) location.href = 'dashboard.html';
+        else document.getElementById('login-error').textContent = 'Wrong username or password.';
+      });
+    })();
+  </script>
+</body>
+</html>

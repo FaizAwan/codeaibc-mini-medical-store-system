@@ -1,2 +1,5 @@
-# codeaibc-mini-medical-store-system
-Medical Store System by Myself Mini
+# Medical Store System
+
+Built by **Myself Mini** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/mini/medical-store-system/
