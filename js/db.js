@@ -102,23 +102,87 @@ const DB = (function () {
   function totalStock(medicineId) {
     return all('batches').filter(b => b.medicineId === medicineId).reduce((s, b) => s + Number(b.quantity), 0);
   }
-  // Take quantity from usable batches, earliest expiry first (FEFO). Returns true if ok.
+  // Take quantity from usable batches, earliest expiry first (FEFO). Returns the
+  // list of {batchId, batchNo, qty, costPrice} actually taken, or null if not enough stock.
+  // Nothing is saved unless the full quantity is available.
   function takeStock(medicineId, qty) {
     const data = read();
     const usable = data.batches
-      .filter(b => b.medicineId === medicineId && batchStatus(b) !== 'expired' && b.quantity > 0)
+      .filter(b => b.medicineId === medicineId && batchStatus(b) !== 'expired' && Number(b.quantity) > 0)
       .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate));
     const available = usable.reduce((s, b) => s + Number(b.quantity), 0);
-    if (available < qty) return false;
+    if (available < qty) return null;
     let need = qty;
+    const taken = [];
     for (const b of usable) {
       if (need <= 0) break;
       const take = Math.min(need, Number(b.quantity));
       b.quantity = Number(b.quantity) - take;
       need -= take;
+      taken.push({ batchId: b.id, batchNo: b.batchNo, qty: take, costPrice: Number(b.costPrice || 0) });
     }
     write(data);
-    return true;
+    return taken;
+  }
+
+  // Add a purchase: creates a new batch with the received quantity, records expense.
+  // Returns the batch. Throws if data is invalid.
+  function receivePurchase(p) {
+    const batch = insert('batches', {
+      medicineId: p.medicineId,
+      batchNo: p.batchNo,
+      supplierId: p.supplierId || '',
+      quantity: Number(p.quantity),
+      costPrice: Number(p.costPrice || 0),
+      expiryDate: p.expiryDate
+    });
+    insert('purchases', {
+      date: new Date().toISOString(),
+      invoice: 'PUR-' + Date.now().toString(36).toUpperCase(),
+      supplierId: p.supplierId || '',
+      medicineId: p.medicineId,
+      batchId: batch.id,
+      batchNo: p.batchNo,
+      quantity: Number(p.quantity),
+      costPrice: Number(p.costPrice || 0),
+      total: Number(p.quantity) * Number(p.costPrice || 0)
+    });
+    return batch;
+  }
+
+  // Record a sale. items: [{medicineId, name, qty, price}]. Deducts stock (FEFO),
+  // stores cost price per item so profit can be calculated. Returns the sale or throws.
+  function recordSale(items) {
+    // 1) Validate everything first so a failure never leaves partial stock changes
+    for (const it of items) {
+      const m = find('medicines', it.medicineId);
+      if (!m) throw new Error('Medicine not found.');
+      if (usableStock(it.medicineId) < it.qty) {
+        throw new Error('Not enough usable stock for ' + m.name + '. Expired batches cannot be sold.');
+      }
+    }
+    // 2) Deduct stock and build the sale lines with cost prices
+    const lines = [];
+    for (const it of items) {
+      const taken = takeStock(it.medicineId, it.qty);
+      if (!taken) throw new Error('Stock changed while selling. Please try again.');
+      const costTotal = taken.reduce((s, t) => s + t.qty * t.costPrice, 0);
+      lines.push({
+        medicineId: it.medicineId,
+        name: it.name,
+        qty: it.qty,
+        price: Number(it.price),
+        costPrice: it.qty ? costTotal / it.qty : 0,
+        batches: taken.map(t => ({ batchNo: t.batchNo, qty: t.qty }))
+      });
+    }
+    const total = lines.reduce((s, l) => s + l.qty * l.price, 0);
+    return insert('sales', {
+      date: new Date().toISOString(),
+      invoice: 'INV-' + Date.now().toString(36).toUpperCase(),
+      items: lines,
+      total: total
+    });
   }
 
   /* ---------- Analytics helpers (used by the dashboard) ---------- */
@@ -156,6 +220,7 @@ const DB = (function () {
   return {
     init, all, find, insert, update, remove, saveAll, read,
     hashPassword, uid, today, addDays, batchStatus, usableStock, totalStock, takeStock,
+    receivePurchase, recordSale,
     stockValue, totalExpenses, saleProfit, bestSellers
   };
 })();
