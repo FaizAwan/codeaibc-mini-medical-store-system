@@ -200,12 +200,6 @@ html[data-theme="dark"] .login-body { background: var(--bg); }
   aspect-ratio: 1 / 1;
   object-fit: contain;
 }
-.login-brand .logo-fallback {
-  width: 84px; height: 84px; border-radius: 22px;
-  display: grid; place-items: center; color: #fff; background: var(--brand-grad);
-  box-shadow: 0 10px 24px rgba(20,184,166,.35);
-}
-.login-brand .logo-fallback svg { width: 40px; height: 40px; stroke: #fff; }
 
 .wordmark {
   font-weight: 800; letter-spacing: -.02em; line-height: 1;
@@ -288,7 +282,6 @@ html[data-theme="dark"] .sidebar { border-right: 1px solid var(--border); }
   overflow: hidden;
 }
 .brand-mark .logo-img, .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-.brand-mark .logo-fallback { display: grid; place-items: center; width: 100%; height: 100%; }
 .brand-text .w-pharma { color: #fff; }
 .brand-text .w-care { color: #4ade80; }
 .brand-text sup { font-size: .5em; font-weight: 600; color: #94a3b8; margin-left: 1px; vertical-align: top; }
@@ -557,11 +550,6 @@ html[data-theme="dark"] .alert-danger, html[data-theme="dark"] .alert-warning, h
   .value-badge { font-size: .64rem; }
 }
 
-span.logo-fallback > img {
-  text-align: left;
-  object-fit: fill;
-}
-
 /* =====================================================
    Shared PharmaCare logo (sidebar + page header)
    Same image as the login page, scaled with object-fit: contain
@@ -585,7 +573,6 @@ span.logo-fallback > img {
   max-height: none;
   aspect-ratio: 1 / 1;
 }
-.brand-mark .brand-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #0b3d68; background-image: url("https://codeaibc.commandercity.org/uploads/16/0eb2a1e3678b632031df.png"); background-size: cover; background-position: center; }
 html[data-theme="dark"] .brand-mark { background: #ffffff; }
 
 /* Page header logo (topbar, next to page title) */
@@ -596,7 +583,6 @@ html[data-theme="dark"] .brand-mark { background: #ffffff; }
   border-radius: 12px; padding: 4px; box-shadow: var(--shadow-sm);
 }
 .page-logo .page-logo-img { width: 100%; height: 100%; }
-.page-logo .brand-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #0b3d68; }
 
 /* Tablet */
 @media (max-width: 1100px) {

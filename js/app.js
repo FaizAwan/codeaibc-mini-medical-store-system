@@ -28,10 +28,9 @@ const App = (function () {
   }
 
   // Shared PharmaCare logo (same file as the login page, relative path).
-  // If the image cannot load, the original icon is shown instead.
+  // If the image cannot load, nothing extra is shown (no fallback badge).
   function logoHtml(className) {
-    return `<img class="logo-img ${className || ''}" src="images/logo.png" alt="PharmaCare logo" width="150" height="150" decoding="async"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><span class="brand-fallback" style="display:none">${icon('pill')}</span>`;
+    return `<img class="logo-img ${className || ''}" src="images/logo.png" alt="PharmaCare logo" width="150" height="150" decoding="async">`;
   }
 
   // Build sidebar + wrap page content. Call with the page's own user.
