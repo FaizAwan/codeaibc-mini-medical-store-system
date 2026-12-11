@@ -1,5 +1,5 @@
-/* Advanced dashboard: totals, revenue, profit, expenses, stock, alerts,
-   today's orders, best sellers, interactive analytics, printable report. */
+/* Advanced dashboard: welcome hero, totals, revenue, profit, expenses, stock,
+   alerts, today's orders, best sellers, interactive analytics, printable report. */
 (async function () {
   await DB.init();
   const user = Auth.guard(['owner', 'salesman']);
@@ -32,6 +32,30 @@
         { name: 'Orders', values: orders, color: '#16a34a' }
       ]
     };
+  }
+
+  // Welcome hero card: PharmaCare logo, greeting, tagline and today's date.
+  // If the logo cannot load, the image is hidden and the text stays in place.
+  function heroHtml() {
+    const todayLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return `
+      <section class="card dash-hero" aria-labelledby="dash-welcome">
+        <div class="dash-hero-logo">
+          <img
+            src="https://codeaibc.commandercity.org/images/logo.png"
+            width="80"
+            height="80"
+            alt="PharmaCare logo"
+            loading="eager"
+            decoding="async"
+            onerror="this.closest('.dash-hero-logo').classList.add('is-missing')">
+        </div>
+        <div class="dash-hero-text">
+          <h2 id="dash-welcome">Welcome back, ${esc(user.name)}</h2>
+          <p class="dash-hero-tagline">Your Health, Our Priority</p>
+          <p class="dash-hero-date muted">${esc(todayLabel)}</p>
+        </div>
+      </section>`;
   }
 
   function render() {
@@ -72,6 +96,8 @@
     const rangeBtn = d => `<button class="btn btn-sm ${range === d ? 'btn-primary' : ''}" data-range="${d}">${d} days</button>`;
 
     document.getElementById('page-content').innerHTML = `
+      ${heroHtml()}
+
       <div class="stats">
         <div class="card stat c-teal"><div class="stat-top"><span class="label">Today's revenue</span><span class="stat-icon">${App.icon('receipt')}</span></div><div class="value">${money(todayRevenue)}</div><div class="trend">${todaySales.length} orders today</div></div>
         <div class="card stat c-navy"><div class="stat-top"><span class="label">Total sales</span><span class="stat-icon">${App.icon('cart')}</span></div><div class="value">${money(totalSalesAmt)}</div><div class="trend">${sales.length} transactions</div></div>
