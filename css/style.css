@@ -561,3 +561,58 @@ span.logo-fallback > img {
   text-align: left;
   object-fit: fill;
 }
+
+/* =====================================================
+   Shared PharmaCare logo (sidebar + page header)
+   Same image as the login page, scaled with object-fit: contain
+   so proportions and colours are never distorted or cropped.
+   ===================================================== */
+.brand-logo-img,
+.page-logo-img {
+  display: block;
+  object-fit: contain;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Sidebar header: logo + wordmark */
+.sidebar .brand.brand-logo { padding-bottom: 1rem; }
+.brand-mark { background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,.25); padding: 3px; }
+.brand-mark .brand-logo-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 1 / 1;
+}
+.brand-mark .brand-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #0b3d68; }
+.brand-mark .brand-fallback svg.icon { width: 22px; height: 22px; stroke: #0b3d68; }
+html[data-theme="dark"] .brand-mark { background: #ffffff; }
+
+/* Page header logo (topbar, next to page title) */
+.page-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: #ffffff; border: 1px solid var(--border);
+  border-radius: 12px; padding: 4px; box-shadow: var(--shadow-sm);
+}
+.page-logo .page-logo-img { width: 100%; height: 100%; }
+.page-logo .brand-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #0b3d68; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .brand-mark { width: 38px; height: 38px; }
+  .page-logo { width: 40px; height: 40px; }
+}
+/* Mobile: keep sidebar logo visible and sized correctly */
+@media (max-width: 760px) {
+  .sidebar .brand.brand-logo { padding-top: .2rem; }
+  .brand-mark { width: 44px; height: 44px; }
+  .page-logo { width: 38px; height: 38px; border-radius: 10px; }
+  .topbar-left { gap: .45rem; }
+  .topbar-left h2 { font-size: 1.15rem; }
+}
+@media (max-width: 420px) {
+  .page-logo { width: 34px; height: 34px; }
+  .topbar-left h2 { font-size: 1.05rem; }
+}

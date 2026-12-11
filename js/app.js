@@ -27,6 +27,13 @@ const App = (function () {
     return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
   }
 
+  // Shared PharmaCare logo (same file as the login page, relative path).
+  // If the image cannot load, the original icon is shown instead.
+  function logoHtml(className) {
+    return `<img class="logo-img ${className || ''}" src="images/logo.png" alt="PharmaCare logo" width="150" height="150" decoding="async"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><span class="brand-fallback" style="display:none">${icon('pill')}</span>`;
+  }
+
   // Build sidebar + wrap page content. Call with the page's own user.
   function renderLayout(user, pageTitle) {
     const current = location.pathname.split('/').pop() || 'index.html';
@@ -39,7 +46,10 @@ const App = (function () {
       <div class="sidebar-overlay" id="sidebar-overlay"></div>
       <div class="layout">
         <aside class="sidebar" id="sidebar">
-          <div class="brand"><span class="brand-mark">${icon('pill')}</span><span class="brand-text"><span class="w-pharma">Pharma</span><span class="w-care">Care</span><sup>TM</sup></span></div>
+          <div class="brand brand-logo">
+            <span class="brand-mark">${logoHtml('brand-logo-img')}</span>
+            <span class="brand-text"><span class="w-pharma">Pharma</span><span class="w-care">Care</span><sup>TM</sup></span>
+          </div>
           <div class="nav-label">Menu</div>
           <nav>${links}</nav>
           <div class="user">
@@ -52,6 +62,7 @@ const App = (function () {
           <div class="topbar">
             <div class="topbar-left">
               <button class="btn icon-btn menu-toggle" id="menu-btn" aria-label="Open menu">${icon('menu')}</button>
+              <span class="page-logo">${logoHtml('page-logo-img')}</span>
               <h2>${pageTitle}</h2>
             </div>
             <div class="topbar-right">
@@ -120,5 +131,5 @@ const App = (function () {
   // Print only the report area
   function printReport() { window.print(); }
 
-  return { renderLayout, openModal, closeModal, confirmDelete, escapeHtml, money, matches, printReport, icon };
+  return { renderLayout, openModal, closeModal, confirmDelete, escapeHtml, money, matches, printReport, icon, logoHtml };
 })();
