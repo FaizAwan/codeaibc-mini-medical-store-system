@@ -601,3 +601,88 @@ html[data-theme="dark"] .brand-mark { background: #ffffff; }
   .page-logo { width: 34px; height: 34px; }
   .topbar-left h2 { font-size: 1.05rem; }
 }
+
+/* =====================================================
+   Dashboard welcome hero (logo + greeting)
+   Uses existing tokens; the logo sits on a white plate
+   so it stays clean in both light and dark themes.
+   ===================================================== */
+.dash-hero {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+/* Thin brand gradient accent along the top edge */
+.dash-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--brand-grad);
+}
+/* Soft decorative corner glow */
+.dash-hero::after {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px;
+  border-radius: 50%; background: var(--brand-grad); opacity: .08; pointer-events: none;
+}
+.dash-hero:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+
+.dash-hero-logo {
+  flex-shrink: 0;
+  width: 88px; height: 88px;
+  display: grid; place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  position: relative; z-index: 1;
+}
+.dash-hero-logo img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+/* Image failed to load: hide the plate, keep the text in place */
+.dash-hero-logo.is-missing { display: none; }
+
+.dash-hero-text { position: relative; z-index: 1; min-width: 0; }
+.dash-hero-text h2 {
+  margin: 0 0 .2rem;
+  font-size: 1.45rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.dash-hero-tagline {
+  margin: 0 0 .35rem;
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teal-dark);
+}
+html[data-theme="dark"] .dash-hero-tagline { color: #5eead4; }
+.dash-hero-date { margin: 0; font-size: .88rem; color: var(--muted); }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .dash-hero-logo { width: 72px; height: 72px; padding: 6px; }
+}
+/* Mobile: logo above the text, centred */
+@media (max-width: 760px) {
+  .dash-hero {
+    flex-direction: column; text-align: center;
+    gap: .85rem; padding: 1.1rem 1rem;
+  }
+  .dash-hero-logo { width: 68px; height: 68px; padding: 6px; }
+  .dash-hero-text h2 { font-size: 1.25rem; }
+}
+@media (max-width: 420px) {
+  .dash-hero-logo { width: 60px; height: 60px; }
+}
+
+/* Keep the hero entrance consistent with the rest of the app, and respect reduced motion */
+.dash-hero { animation: fadeUp .5s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .dash-hero, .dash-hero:hover { transition: none; transform: none; }
+}
